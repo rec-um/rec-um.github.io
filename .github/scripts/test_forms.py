@@ -2,17 +2,29 @@
 import os
 import re
 import shutil
+import struct
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 import apply_form
+import cleanphoto
 import tomlfile
 
 REPO = Path(__file__).resolve().parents[2]
 PHOTO = "![me](https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef)"
-JPG = b"\xff\xd8\xff\xe0 pretend photo"
+
+
+def part(marker, body):
+    return struct.pack(">BBH", 0xFF, marker, len(body) + 2) + body
+
+
+# A tiny JPG with an upside-down setting, a pretend location, a comment and a hidden video.
+EXIF = b"Exif\0\0II*\0" + struct.pack("<IHHHIHHI", 8, 1, 0x0112, 3, 1, 6, 0, 0) + b"SECRET-GPS"
+PICTURE = part(0xDA, b"scan") + b"pixels\xff\x00\xff\xd0more"
+JPG = (b"\xff\xd8" + part(0xE0, b"JFIF\0" + bytes(9)) + part(0xE1, EXIF) + part(0xE1, b"http://ns.adobe.com/xap SECRET")
+       + part(0xE2, b"ICC_PROFILE\0colours") + part(0xFE, b"SECRET") + PICTURE + b"\xff\xd9SECRET video")
 
 
 def form(**answers):
@@ -76,6 +88,31 @@ class Forms(unittest.TestCase):
     def test_photo_must_be_a_photo(self):
         with mock.patch.object(apply_form, "download", return_value=b"<html>"):
             self.fails(event(Photo=PHOTO), "JPG, PNG or WebP")
+
+    def test_saved_photo_has_no_hidden_details(self):
+        apply_form.apply(event(Photo=PHOTO))
+        entry = tomlfile.read(self.root / "data/events/2027-06-robot-night.toml")
+        saved = (self.root / "assets" / entry["photo"]).read_bytes()
+        self.assertNotIn(b"SECRET", saved)
+        self.assertIn(PICTURE + b"\xff\xd9", saved)
+        self.assertIn(b"ICC_PROFILE", saved)
+        exif = saved[saved.index(b"Exif\0\0") + 6:]
+        self.assertEqual(cleanphoto._orientation(exif), 6)
+
+    def test_png_and_webp_have_no_hidden_details(self):
+        chunk = lambda name, body: struct.pack(">I4s", len(body), name) + body + bytes(4)
+        png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", b"x" * 13) + chunk(b"eXIf", b"SECRET") + chunk(b"tEXt", b"SECRET") + chunk(b"IDAT", b"pixels") + chunk(b"IEND", b"") + b"SECRET"
+        self.assertEqual(cleanphoto.clean(png, "png"), png[:33] + chunk(b"IDAT", b"pixels") + chunk(b"IEND", b""))
+        chunk = lambda name, body: struct.pack("<4sI", name, len(body)) + body + b"\0" * (len(body) % 2)
+        inside = b"WEBP" + chunk(b"VP8X", b"\x0c" + bytes(9)) + chunk(b"VP8 ", b"pixel") + chunk(b"EXIF", b"SECRET") + chunk(b"XMP ", b"SECRET")
+        webp = cleanphoto.clean(b"RIFF" + struct.pack("<I", len(inside)) + inside + b"SECRET", "webp")
+        self.assertEqual(webp[12:], chunk(b"VP8X", bytes(10)) + chunk(b"VP8 ", b"pixel"))
+        self.assertEqual(struct.unpack("<I", webp[4:8])[0], len(webp) - 8)
+
+    def test_damaged_photos_are_refused(self):
+        for cut in range(3, JPG.index(b"\xff\xd9SECRET") + 1, 7):
+            with mock.patch.object(apply_form, "download", return_value=JPG[:cut]):
+                self.fails(event(Photo=PHOTO), "damaged")
 
     def test_unsafe_text_stays_text(self):
         tricky = 'He said """hi""" \\ <script>alert(1)</script> {{ now }}\n+++\nx = 1\n"""'

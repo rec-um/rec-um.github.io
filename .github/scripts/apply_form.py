@@ -5,7 +5,8 @@
 
 The form's text comes from the ISSUE_BODY environment variable. Anyone can submit a form,
 so nothing in it is trusted: file names are cleaned, links must be https, and photos can
-only come from GitHub and must really be photos.
+only come from GitHub and must really be photos. Hidden details in photos, such as where
+they were taken, are removed.
 Uses only Python's standard library.
 """
 import datetime
@@ -16,6 +17,7 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
+import cleanphoto
 import tomlfile
 
 ROOT = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parents[2]))
@@ -198,11 +200,16 @@ def save(folder, name, wanted, fields, form, check):
         path = path or ROOT / "data" / folder / f"{name}.toml"
         if url:
             data = download(url)
+            kind = photo_type(data)
+            try:
+                data = cleanphoto.clean(data, kind)
+            except ValueError as error:
+                raise FormError("The photo looks damaged. Take a screenshot of it and upload that instead.") from error
             # A new file name each time, so browsers never keep showing the old photo.
             number = 1
             while list((ROOT / "assets/photos" / folder).glob(f"{name}-{number}.*")):
                 number += 1
-            new["photo"] = f"photos/{folder}/{name}-{number}.{photo_type(data)}"
+            new["photo"] = f"photos/{folder}/{name}-{number}.{kind}"
             target = ROOT / "assets" / new["photo"]
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)

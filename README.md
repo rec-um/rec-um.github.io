@@ -16,12 +16,14 @@ You don't need to code to update it. Everything happens here on GitHub, and a ph
    | Change words | Text, links, email and the committee year |
    | Remove something | Taking something off the website |
 
-2. Fill it in. To add a photo, drag it into the **Photo** box and wait for it to upload.
+2. Fill it in. To add a photo, **take a screenshot of it first**, then drag the screenshot into the **Photo** box and wait for it to upload.
 3. Press **Create** (or **Submit new issue**). A reply tells you if anything needs fixing.
 
 An owner has to approve it before it appears on the website.
 
-**Forms are public, and so are the photos in them.** Don't include phone numbers or anything private. Only use photos of people who agreed to be on the website.
+**Forms are public, and so are the photos in them, as soon as they upload.** Don't include phone numbers or anything private. Only use photos of people who agreed to be on the website.
+
+**Phone photos can show where they were taken.** GitHub doesn't remove this from the photo in the form, and closing the form doesn't delete the photo. A screenshot doesn't include the photo's location. The website's own copy has its hidden details removed.
 
 ## Approve a change (owners)
 
@@ -67,7 +69,7 @@ The website is built with [Hugo](https://gohugo.io), which turns the files below
 | `.github/scripts/` | Turns forms into changes, plus its tests |
 | `.github/workflows/` | Checks and publishes changes |
 
-- **Safety:** only someone with admin access can publish a form. Forms are treated as untrusted text. Everyone else should have Read access, because anyone with Write access can change `main` directly.
+- **Safety:** only someone with admin access can publish a form. Forms are treated as untrusted text. `cleanphoto.py` removes hidden details, such as GPS, from the website's copy of each photo, but can't change the original on the form. Everyone else should have Read access, because anyone with Write access can change `main` directly.
 - **Suggest a code change:** open a pull request. The forms are tested and the website is built before anyone merges it.
 - **Change the choices in "Change words":** edit `WORDS` in `apply_form.py` and the list in `4-words.yml`. The tests check that they match.
 - **Update Hugo:** change the version and checksum in `.github/actions/build/action.yml`.
