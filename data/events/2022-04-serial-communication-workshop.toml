@@ -1,0 +1,3 @@
+name = "Serial Communication Workshop"
+date = 2022-04-14
+description = "An online workshop on how I2C and UART work, and how to use them with an Arduino."
