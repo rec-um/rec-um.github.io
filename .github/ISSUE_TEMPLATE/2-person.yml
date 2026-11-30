@@ -62,6 +62,6 @@ body:
     id: photo
     attributes:
       label: "Photo"
-      description: "Drag one photo into this box and wait for it to upload. JPG, PNG or WebP. **The photo is public as soon as it uploads, even before approval, and can show where it was taken.** Upload a screenshot of the photo instead: screenshots don't include its location. Only use photos of people who agreed to be on the website."
+      description: "Drag one photo into this box and wait for it to upload, or paste one Google Drive link shared as Anyone with the link. JPG, PNG or WebP. **The photo or link is public as soon as you add it or send the form, even before approval, and can show where it was taken.** Use a screenshot of the photo instead: screenshots don't include its location. Only use photos of people who agreed to be on the website."
     validations:
       required: false

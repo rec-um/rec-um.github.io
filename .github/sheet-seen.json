@@ -1,0 +1,322 @@
+{
+ "Events": {
+  "arc: robosurvivor 2026": {
+   "Description": "ARC: RoboSurvivor 2026 brought together participants from diverse universities and academic backgrounds to compete in a fully autonomous robotics challenge. Centered around the theme \"The Resource Runners,\" participants designed, built, and programmed autonomous robots to navigate line-tracing paths, unlock resource branches, and strategically collect and deliver resources. The competition fostered innovation, collaboration, and practical problem-solving while strengthening participants' skills in robotics, programming, mechanical design, sensor integration, and autonomous decision-making.",
+   "First day": "12 April 2026"
+  },
+  "rec industrial visit: penang 2026": {
+   "Description": "REC Industrial Visit: Penang 2026 provided participants with firsthand exposure to Malaysia's manufacturing and technology industries through visits to Mi Equipment and Calctronic Technology Sdn. Bhd. Participants explored advanced manufacturing processes, automation technologies, and industry practices while gaining valuable insights into real-world engineering applications, professional workflows, and career opportunities in the fields of automation, electronics, manufacturing, and robotics.",
+   "First day": "2 June 2026",
+   "Last day": "3 June 2026"
+  },
+  "rec robosprint 2026": {
+   "Description": "REC RoboSprint 2026 provided REC members with a platform to apply their robotics knowledge in a simulated competition environment. Participants designed, built, tested, and refined robotic prototypes while strengthening their skills in robot design, programming, electronics integration, system testing, teamwork, and strategic problem-solving through a series of hands-on competitive challenges.",
+   "First day": "23 May 2026"
+  },
+  "rec team training": {
+   "Description": "REC Team training is designed to equip members from different departments with essential hands-on skills. The Electronics Department focuses on circuit design and soldering workshops to build reliable electronic systems. The Mechanical Department conducts practical sessions such as 3D printing workshops to enhance design, fabrication, and prototyping skills. Meanwhile, the Programming Department provides training on tools like GitHub to strengthen coding skills, version control, and effective team collaboration."
+  },
+  "rec workshop 1: circuit building & soldering": {
+   "Description": "REC Workshop 1: Circuit Building & Soldering was a basic hands-on session that introduced participants to electronic circuit assembly, component handling, and safe soldering techniques. Participants learned foundational skills by building a simple circuit, making the session suitable for beginners exploring electronics and prototyping.",
+   "First day": "23 October 2025"
+  },
+  "rec workshop 2: arduino for the beginners": {
+   "Description": "REC Workshop 2: Arduino for the Beginners was an introductory session that guided participants through the basics of Arduino programming and hardware interaction. Participants learned how to set up the Arduino board, write simple code, and control basic electronic components, making the workshop an accessible starting point for those new to microcontrollers and embedded systems.",
+   "First day": "5 November 2025"
+  },
+  "rec workshop 3: 3d modelling & printing": {
+   "Description": "REC Workshop 3: 3D Modelling & Printing introduced participants to the basics of 3D design and additive manufacturing. Participants learned how to create simple 3D models using beginner-friendly software and experienced the full workflow from digital design to physical printing, making it an engaging entry point for those new to 3D fabrication.",
+   "First day": "19 November 2025"
+  },
+  "rec workshop 4: exploring advanced cutting lab": {
+   "Description": "REC Workshop 4: Exploring Advanced Cutting Lab introduced participants to precision cutting technologies and laboratory equipment. Participants gained hands-on exposure to tools such as laser cutters and CNC machines, learned essential safety procedures, and explored how digital designs are transformed into accurately cut physical components.",
+   "First day": "8 January 2026"
+  },
+  "rec workshop 5: machine learning by doing": {
+   "Description": "REC Workshop 5: Machine Learning by Doing introduced participants to the fundamentals of machine learning and its applications in intelligent systems. Participants explored different machine learning models, learned the principles of image classification, and gained hands-on experience using Edge Impulse to build and deploy simple machine learning models for embedded and robotics applications.",
+   "First day": "8 May 2026"
+  },
+  "rec workshop 6: iot & cloud computing": {
+   "Description": "REC Workshop 6: IoT & Cloud Computing introduced participants to the fundamentals of the Internet of Things (IoT) and cloud computing for modern automation systems. Participants gained hands-on experience in building an IoT pipeline using ESP32, Wokwi, Node-RED, and MQTT, while learning how to create real-time dashboards, develop automation workflows, and integrate cloud-based communication for embedded systems.",
+   "First day": "15 May 2026"
+  },
+  "rec workshop 7: product engineering in embedded systems": {
+   "Description": "REC Workshop 7: Product Engineering in Embedded Systems introduced participants to the fundamentals of product engineering and PCB design for embedded systems. Participants gained hands-on experience using KiCad for schematic capture and PCB layout design, explored PCB routing techniques and design rules, and developed a deeper understanding of the complete embedded systems development workflow, from circuit design to PCB implementation.",
+   "First day": "5 June 2026"
+  },
+  "techtraverse 2024: rec × nus mobility programme": {
+   "Description": "20 REC members joined TechTraverse 2024: REC × NUS Mobility Programme in Singapore. The visit featured an exchange with NUS Computer Engineering students, a campus tour, an advanced engineering lecture, and an AMD industry visit.",
+   "First day": "6 November 2024",
+   "Last day": "8 November 2024"
+  },
+  "the engineering festival: rec booth": {
+   "Description": "The Engineering Festival: REC Booth showcased the Robocon robot to visitors, giving them a closer look at competitive robotics and engineering design. The booth also featured a lucky draw activity and merchandise sales. Through these activities, we introduced students to the Robotics Engineering Community (REC), shared information about our club, and encouraged more engineering enthusiasts to get involved.",
+   "First day": "15 October 2025",
+   "Last day": "18 October 2025"
+  }
+ },
+ "People": {
+  "aleeya nazneen | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "8",
+   "Role": "HOD of Multimedia & Publicity"
+  },
+  "chan jun ye | 2023/2024": {
+   "Group": "Committee",
+   "LinkedIn link": "https://www.linkedin.com/in/chan-jun-ye-601662255/",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "chan zhi hong | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "5",
+   "Role": "Electronics Department Lead"
+  },
+  "cheng wei heng | 2019/2020": {
+   "Group": "Committee",
+   "LinkedIn link": "https://my.linkedin.com/in/wei-heng-cheng-95a1aa208",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "chin pei kang | 2024/2025": {
+   "Group": "Committee",
+   "LinkedIn link": "https://www.linkedin.com/in/chinpeikang/",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "choong seng khye | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "6",
+   "Role": "Programming Department Lead"
+  },
+  "chua ying ying | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "4",
+   "Role": "Secretary"
+  },
+  "foo zhing yee | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "2",
+   "Role": "Vice President (Operations)"
+  },
+  "hong rui leong | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "8",
+   "Role": "Electronics Department Assistant Lead"
+  },
+  "janisa goh shi jie | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "6",
+   "Role": "HOD of Events & Technical"
+  },
+  "khor yi hang | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "1",
+   "Role": "Robocon Team Lead"
+  },
+  "lee jia ler | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "7",
+   "Role": "Mechanical Department Assistant Lead"
+  },
+  "lee ze xun | 2022/2023": {
+   "Group": "Committee",
+   "LinkedIn link": "https://www.linkedin.com/in/lee-ze-xun-15b62523b/",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "liew jian wei | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "7",
+   "Role": "HOD of IR & Sponsorship"
+  },
+  "lim yi shen | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "3",
+   "Role": "Assistant Robocon Team Lead (Management)"
+  },
+  "loo jiun wei | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "3",
+   "Role": "Vice President (Technical)"
+  },
+  "ooi qian ken | 2025/2026": {
+   "Group": "Committee",
+   "LinkedIn link": "https://www.linkedin.com/in/qian-ken-168b37336",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "solomon tan chung ren | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "5",
+   "Role": "Treasurer"
+  },
+  "tan hong jian | 2020/2021": {
+   "Group": "Committee",
+   "LinkedIn link": "https://my.linkedin.com/in/tan-hong-jian-96a34b21a",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "tan yik hui | 2026/2027": {
+   "Group": "Committee",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "tan you tuan | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "4",
+   "Role": "Mechanical Department Lead"
+  },
+  "tee cheng ching | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "2",
+   "Role": "Assistant Robocon Team Lead (Technical)"
+  },
+  "teo jin kang | 2021/2022": {
+   "Group": "Committee",
+   "LinkedIn link": "https://www.linkedin.com/in/jin-kang-teo-8b02391ba/",
+   "Place in the list": "1",
+   "Role": "President"
+  },
+  "tey yee thong | 2026/2027": {
+   "Group": "Robocon",
+   "Place in the list": "9",
+   "Role": "Programming Department Assistant Lead"
+  }
+ },
+ "Results": {
+  "malaysia autonomous vehicle challenge (mavec) 2024": {
+   "Description": "Won by our ROBOCON team.",
+   "Is this ROBOCON?": "No",
+   "Result": "1st runner-up",
+   "Year": "2024"
+  },
+  "robocon malaysia 2021": {
+   "Description": "It's not easy to work during a pandemic, yet we did it.",
+   "Is this ROBOCON?": "Yes",
+   "Year": "2021"
+  },
+  "robocon malaysia 2022": {
+   "Is this ROBOCON?": "Yes",
+   "Result": "4th in the group stage",
+   "Year": "2022"
+  },
+  "robocon malaysia 2023": {
+   "Is this ROBOCON?": "Yes",
+   "Year": "2023"
+  },
+  "robocon malaysia 2025": {
+   "Is this ROBOCON?": "Yes",
+   "Result": "Quarter-finals",
+   "Year": "2025"
+  },
+  "university robot competition (urock) 2023": {
+   "Description": "Our ROBOCON team also won 1st place for Best Poster Presentation.",
+   "Is this ROBOCON?": "No",
+   "Result": "2nd place, Rope Climbing Robot",
+   "Year": "2023"
+  },
+  "usm innozilla innovation 2024": {
+   "Description": "Team Agrobot won silver with an autonomous water management system. It monitors soil moisture, integrates with irrigation systems, and analyses real-time weather data.",
+   "Is this ROBOCON?": "No",
+   "Result": "Silver medal",
+   "Year": "2024"
+  }
+ },
+ "Words": {
+  "about: founder": {
+   "New words": "REC was founded by Cheng Wei Heng, who became its first president in 2019."
+  },
+  "about: industrial visits": {
+   "New words": "Industry exposure through visits and professional insights."
+  },
+  "about: line under the title": {
+   "New words": "A student robotics community at Universiti Malaya since April 2019."
+  },
+  "about: mission (one point per line)": {
+   "New words": "Prepare platforms such as workshops, technical talks and robotics classes that teach useful technical skills and share knowledge between students, lecturers and industry experts.\nFoster creativity and innovation in robotics among Universiti Malaya students.\nShow students the importance of robotics and technology, its role in society, and how it contributes to the country's growth."
+  },
+  "about: mobility programme": {
+   "New words": "Learn and collaborate beyond campus."
+  },
+  "about: rec team": {
+   "New words": "Train, collaborate and grow in a competitive robotics team."
+  },
+  "about: robocon": {
+   "New words": "Compete in prestigious robotics competitions."
+  },
+  "about: vision": {
+   "New words": "To be a robotics community at Universiti Malaya that works closely with companies and professionals to showcase and discover student talent."
+  },
+  "about: who we are": {
+   "New words": "REC is led by engineering students who want to give others a place to grow their interests and skills in robot design, programming, complex thinking and teamwork, and to welcome more fields of engineering."
+  },
+  "about: workshops": {
+   "New words": "Hands-on training in robotics design, building and programming."
+  },
+  "activities: line under the title": {
+   "New words": "Our journey of learning, building and competing."
+  },
+  "activities: message when nothing is coming up": {
+   "New words": "Nothing is on the calendar right now. Follow our Instagram to hear about the next event first."
+  },
+  "home: contact heading": {},
+  "home: contact text": {
+   "New words": "Join our Discord, follow what we are up to, or send us an email."
+  },
+  "home: introduction": {
+   "New words": "Our mission is to create a dynamic and inclusive environment where students can explore their passion for robotics. From workshops to mobility programmes, industrial visits, REC Team and ROBOCON, REC is all about learning by doing."
+  },
+  "home: introduction heading": {
+   "New words": "We learn by building"
+  },
+  "home: line under the title": {
+   "New words": "Recharge. Reconnect. Recreate. Building robots at Universiti Malaya since 2019."
+  },
+  "home: our team": {
+   "New words": "Meet the dedicated people who form the backbone of our club."
+  },
+  "home: robocon": {
+   "New words": "REC dedicates a team to compete in ROBOCON, a prestigious national-level robotics design competition."
+  },
+  "robocon: electronics": {
+   "New words": "Designs, builds and maintains the robot's electrical systems: circuits, PCB layout, wiring, soldering, power management and testing."
+  },
+  "robocon: how to join (one step per line, like this: name: what happens)": {
+   "New words": "Task 1 and training: Structured training across departments.\nEvaluation: Shortlisted participants move on.\nTask 2: More training, then a competition-based task.\nREC Team: Final members are selected.\nROBOCON: Outstanding members are evaluated again to represent REC."
+  },
+  "robocon: introduction": {
+   "New words": "ROBOCON asks teams to use technology cleverly, design robots creatively and find new solutions. Each team plans how to use its robots, and how to stop its opponents from reaching the goal.\nOur team works as one to represent the university, with departments that each focus on a different field of technology. We bring together students from engineering and non-engineering backgrounds."
+  },
+  "robocon: line under the title": {
+   "New words": "One team. Two robots. Limitless possibilities."
+  },
+  "robocon: mechanical": {
+   "New words": "Designs, analyses and builds the robot's structure and mechanisms, from 3D modelling and simulation to prototyping, fabrication and assembly."
+  },
+  "robocon: programming": {
+   "New words": "Develops the robot's control systems: algorithms, sensors, microcontrollers and user interfaces, tuned for precise and reliable operation."
+  },
+  "team: line under the title": {
+   "New words": "The people driving our club forward."
+  },
+  "whole site: committee year (like 2026/2027)": {
+   "New words": "2026/2027"
+  },
+  "whole site: discord link": {
+   "New words": "https://discord.com/invite/sfvx2kY"
+  },
+  "whole site: email": {
+   "New words": "rec_um@um.edu.my"
+  },
+  "whole site: facebook link": {
+   "New words": "https://www.facebook.com/Robotic-Engineering-Community-REC-University-of-Malaya-110126527031394"
+  },
+  "whole site: instagram link": {
+   "New words": "https://www.instagram.com/rec_um/"
+  },
+  "whole site: linkedin link": {
+   "New words": "https://www.linkedin.com/company/robotics-engineering-community/"
+  }
+ }
+}

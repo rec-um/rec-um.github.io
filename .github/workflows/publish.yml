@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data content assets/photos
+          git add data content assets/photos .github/sheet-seen.json
           if git diff --cached --quiet; then
             echo "Nothing to change: the website already says this."
             exit 0

@@ -1,0 +1,55 @@
+# Looks for changes in the Google Sheet and puts them in one request for an owner to approve.
+# This never changes the website. If the sheet changes again before the request is approved,
+# the old request is closed and a new one takes its place, so owners approve what they read.
+name: Check the Google Sheet
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sheet
+
+jobs:
+  check:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Google Sheet changes
+    steps:
+      - run: echo "RESULT_FILE=$RUNNER_TEMP/request.md" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compare the sheet with what was last published
+        run: python3 -B .github/scripts/sheet.py
+      - name: Post the request
+        run: |
+          set -euo pipefail
+          gh label create publish --color E00611 --description "Owners only: put this on the website" 2>/dev/null || true
+          # The newest request: its number, whether it's open, whether it's being published, and its version.
+          gh api "repos/$GH_REPO/issues?state=all&creator=github-actions%5Bbot%5D&per_page=50" > issues.json
+          latest=$(jq -r --arg title "$TITLE" '[.[] | select(.title == $title)][0] // empty
+            | "\(.number) \(.state) \(any(.labels[]; .name == "publish")) \((.body // "") | capture("(^|\n)Version (?<v>[0-9a-f]{12})").v? // "none")"' issues.json)
+          read -r number state publishing version <<< "${latest:-0 none false none}"
+          new=$(grep -m 1 -oP '^Version \K[0-9a-f]{12}$' "$RESULT_FILE" || true)
+          if [ "$state" = open ] && [ "$publishing" = true ]; then
+            echo "#$number is being published. The next check will look again."
+          elif [ "$new" = "$version" ]; then
+            echo "Nothing new since #$number."
+          else
+            if [ "$state" = open ]; then
+              gh issue close "$number" --reason "not planned" --comment "The sheet has changed since this was posted, so please don't use this one. If there's anything to approve, it's in a newer request."
+            fi
+            if [ -n "$new" ]; then
+              gh issue create --title "$TITLE" --body-file "$RESULT_FILE"
+            fi
+          fi
