@@ -170,11 +170,13 @@ section > h2 { margin-bottom: var(--s4); }
 #tab-past:checked ~ .tab-list [for="tab-past"],
 #tab-achievements:checked ~ .tab-list [for="tab-achievements"] { background: var(--red); color: white; }
 .tabs > input:focus-visible ~ .tab-list { outline: 3px solid var(--red-text); outline-offset: 3px; }
-.panel { display: none; margin-top: var(--s5); }
+.panel { display: none; margin-top: var(--s4); }
 #tab-upcoming:checked ~ .upcoming,
 #tab-past:checked ~ .past,
 #tab-achievements:checked ~ .achievements { display: block; }
-.panel h2:not(:first-child) { margin-top: var(--s4); }
+/* The grid already leaves a 40px gap, so this makes it 24px under a year. */
+.panel h2 { margin-bottom: calc(var(--s3) - var(--s4)); }
+.panel h2:not(:first-child) { margin-top: var(--s3); }
 #tab-upcoming:checked ~ .upcoming,
 #tab-past:checked ~ .past { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); align-items: start; }
 .panel h2, .panel .empty { grid-column: 1 / -1; }
@@ -209,6 +211,8 @@ main:has(> .contact:last-child) + .site-footer, main:has(> .hero:only-child) + .
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
+  /* As tall as its content, so there is no empty space on tall phones. */
+  .hero:not(:only-child) { min-height: 0; padding-bottom: 0; }
   .desktop-nav { display: none; }
   .site-header .button { margin-left: auto; }
   .menu-button { display: grid; margin-left: calc(-1 * var(--s1)); }

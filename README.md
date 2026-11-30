@@ -77,4 +77,6 @@ The website is built with [Hugo](https://gohugo.io), which turns the files below
 
 ## Credits
 
-Based on the 2025 website by [Lim Wei Jen](https://github.com/LimWeiJen/rec-um), which introduced the floating cubes, and on REC's earlier rec-um.github.io website. Icons: [Lucide](https://lucide.dev) (ISC). Font: [Inter](https://rsms.me/inter/) (OFL).
+**Vision: [Lim Wei Jen](https://github.com/LimWeiJen)**, who designed and built [REC's 2025 website](https://github.com/LimWeiJen/rec-um). This website builds on Wei Jen's vision: the floating cubes, the navy and red look, the five pages, and letting committees update the website without coding.
+
+It also uses content and photos from REC's earlier rec-um.github.io website. Icons: [Lucide](https://lucide.dev) (ISC). Font: [Inter](https://rsms.me/inter/) (OFL).
