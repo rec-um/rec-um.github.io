@@ -194,6 +194,7 @@
   "robocon malaysia 2021": {
    "Description": "It's not easy to work during a pandemic, yet we did it.",
    "Is this ROBOCON?": "Yes",
+   "Result": "Top 10",
    "Year": "2021"
   },
   "robocon malaysia 2022": {
@@ -203,6 +204,7 @@
   },
   "robocon malaysia 2023": {
    "Is this ROBOCON?": "Yes",
+   "Result": "Best Team Award",
    "Year": "2023"
   },
   "robocon malaysia 2025": {
@@ -260,7 +262,9 @@
   "activities: message when nothing is coming up": {
    "New words": "Nothing is on the calendar right now. Follow our Instagram to hear about the next event first."
   },
-  "home: contact heading": {},
+  "home: contact heading": {
+   "New words": "Come build with us"
+  },
   "home: contact text": {
    "New words": "Join our Discord, follow what we are up to, or send us an email."
   },
