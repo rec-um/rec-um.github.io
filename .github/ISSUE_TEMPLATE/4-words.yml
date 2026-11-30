@@ -1,0 +1,50 @@
+name: "Change words"
+description: "Change text, links, or the committee year"
+title: "Words: "
+body:
+  - type: dropdown
+    id: which
+    attributes:
+      label: "Which words?"
+      options:
+        - "Home: line under the title"
+        - "Home: introduction heading"
+        - "Home: introduction"
+        - "Home: Robocon"
+        - "Home: Our Team"
+        - "Home: contact heading"
+        - "Home: contact text"
+        - "About: line under the title"
+        - "About: who we are"
+        - "About: mission (one point per line)"
+        - "About: vision"
+        - "About: founder"
+        - "About: Workshops"
+        - "About: Industrial Visits"
+        - "About: Robocon"
+        - "About: Mobility Programme"
+        - "About: REC Team"
+        - "Team: line under the title"
+        - "Activities: line under the title"
+        - "Activities: message when nothing is coming up"
+        - "Robocon: line under the title"
+        - "Robocon: introduction"
+        - "Robocon: how to join (one step per line, like this: Name: What happens)"
+        - "Robocon: Mechanical"
+        - "Robocon: Electronics"
+        - "Robocon: Programming"
+        - "Whole site: committee year (like 2026/2027)"
+        - "Whole site: email"
+        - "Whole site: Discord link"
+        - "Whole site: Instagram link"
+        - "Whole site: Facebook link"
+        - "Whole site: LinkedIn link"
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: "New words"
+      description: "This replaces all of the old words."
+    validations:
+      required: true

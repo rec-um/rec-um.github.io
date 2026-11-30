@@ -1,0 +1,23 @@
+# Checks every suggested change before it can go live.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test the forms
+        run: python3 -B .github/scripts/test_forms.py
+      - name: Build the website
+        uses: ./.github/actions/build

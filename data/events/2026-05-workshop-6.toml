@@ -1,0 +1,5 @@
+name = "REC Workshop 6: IoT & Cloud Computing"
+date = 2026-05-15
+photo = "photos/events/workshop-6.webp"
+description = """
+REC Workshop 6: IoT & Cloud Computing introduced participants to the fundamentals of the Internet of Things (IoT) and cloud computing for modern automation systems. Participants gained hands-on experience in building an IoT pipeline using ESP32, Wokwi, Node-RED, and MQTT, while learning how to create real-time dashboards, develop automation workflows, and integrate cloud-based communication for embedded systems."""

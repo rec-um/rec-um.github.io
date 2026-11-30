@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+{{ $events := partial "events.html" . }}
+<div class="wrap tabs">
+  <input type="radio" name="tab" id="tab-upcoming"{{ if $events.upcoming }} checked{{ end }}>
+  <input type="radio" name="tab" id="tab-past"{{ if not $events.upcoming }} checked{{ end }}>
+  <input type="radio" name="tab" id="tab-achievements">
+  <div class="tab-list">
+    <label for="tab-upcoming">Upcoming</label>
+    <label for="tab-past">Past</label>
+    <label for="tab-achievements">Achievements</label>
+  </div>
+
+  <section class="panel upcoming" aria-label="Upcoming">
+    {{ range $events.upcoming }}{{ partial "event.html" (merge . (dict "open" true)) }}{{ end }}
+    <div class="empty"{{ if $events.upcoming }} hidden{{ end }}>
+      <p>{{ .Params.no_upcoming_text }}</p>
+      {{ with hugo.Data.site.instagram }}<a class="button" href="{{ . }}">Follow us on Instagram</a>{{ end }}
+    </div>
+  </section>
+
+  <section class="panel past" aria-label="Past">
+    {{ $year := 0 }}
+    {{ range $events.past }}
+      {{ $this := (time.AsTime .date).Year }}
+      {{ if ne $this $year }}<h2>{{ $this }}</h2>{{ $year = $this }}{{ end }}
+      {{ partial "event.html" . }}
+    {{ end }}
+    {{ with $events.undated }}<h2>All year round</h2>{{ range . }}{{ partial "event.html" . }}{{ end }}{{ end }}
+  </section>
+
+  <section class="panel achievements" aria-label="Achievements">
+    {{ partial "results.html" hugo.Data.results }}
+  </section>
+</div>
+{{ end }}

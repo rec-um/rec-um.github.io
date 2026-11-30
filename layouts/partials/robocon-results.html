@@ -1,0 +1,4 @@
+{{- /* The ROBOCON results, newest first. */ -}}
+{{- $results := where (sort hugo.Data.results "year" "desc") "robocon" true -}}
+{{- if not $results }}{{ errorf "\n\nNO ROBOCON RESULTS FOUND in data/results.\n" }}{{ end -}}
+{{- return $results -}}

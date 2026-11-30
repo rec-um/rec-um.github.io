@@ -1,0 +1,4 @@
+name = "REC Team Training"
+photo = "photos/events/team-training.webp"
+description = """
+REC Team training is designed to equip members from different departments with essential hands-on skills. The Electronics Department focuses on circuit design and soldering workshops to build reliable electronic systems. The Mechanical Department conducts practical sessions such as 3D printing workshops to enhance design, fabrication, and prototyping skills. Meanwhile, the Programming Department provides training on tools like GitHub to strengthen coding skills, version control, and effective team collaboration."""

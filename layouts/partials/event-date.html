@@ -1,0 +1,10 @@
+{{- /* "5 June 2026", "2 – 3 June 2026" or "30 May – 2 June 2026" */ -}}
+{{- with .date -}}
+  {{- $start := time.AsTime . -}}
+  {{- with $.end_date -}}
+    {{- $end := time.AsTime . -}}
+    {{- if eq ($start.Format "2006-01") ($end.Format "2006-01") -}}{{ $start.Format "2" }} – {{ $end.Format "2 January 2006" }}
+    {{- else if eq $start.Year $end.Year -}}{{ $start.Format "2 January" }} – {{ $end.Format "2 January 2006" }}
+    {{- else -}}{{ $start.Format "2 January 2006" }} – {{ $end.Format "2 January 2006" }}{{- end -}}
+  {{- else -}}{{ $start.Format "2 January 2006" }}{{- end -}}
+{{- end -}}

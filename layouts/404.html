@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="hero">
+  <canvas data-word="404" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>This page doesn't exist</h1>
+    <p>It may have moved when the website was rebuilt.</p>
+    <div class="actions"><a class="button" href="{{ "" | relURL }}">Go to the home page</a></div>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}{{ partial "cubes-script.html" . }}{{ end }}

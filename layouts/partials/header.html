@@ -1,0 +1,7 @@
+<header class="site-header">
+  <a href="{{ "" | relURL }}">{{ partial "logo.html" . }}</a>
+  <nav class="desktop-nav" aria-label="Main">{{ partial "nav-links.html" . }}</nav>
+  {{ with hugo.Data.site.discord }}<a class="button small" href="{{ . }}">Join us</a>{{ end }}
+  <button class="menu-button" popovertarget="menu" aria-label="Menu">{{ partial "icon.html" "menu" }}</button>
+</header>
+<nav id="menu" popover aria-label="Main, phone">{{ partial "nav-links.html" . }}</nav>

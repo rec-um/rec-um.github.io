@@ -1,0 +1,5 @@
+name = "REC Workshop 7: Product Engineering in Embedded Systems"
+date = 2026-06-05
+photo = "photos/events/workshop-7.webp"
+description = """
+REC Workshop 7: Product Engineering in Embedded Systems introduced participants to the fundamentals of product engineering and PCB design for embedded systems. Participants gained hands-on experience using KiCad for schematic capture and PCB layout design, explored PCB routing techniques and design rules, and developed a deeper understanding of the complete embedded systems development workflow, from circuit design to PCB implementation."""

@@ -1,0 +1,7 @@
+<section class="banner{{ if not .Params.banner_photo }} plain{{ end }}">
+  {{ partial "photo.html" (dict "src" .Params.banner_photo "alt" "" "eager" true "widths" (slice 800 1600 2000)) }}
+  <div class="wrap">
+    <h1>{{ .Params.heading }}</h1>
+    <p>{{ .Params.subheading }}</p>
+  </div>
+</section>

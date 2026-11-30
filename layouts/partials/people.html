@@ -1,0 +1,16 @@
+{{- /* Portraits for a list of people. */ -}}
+<ul class="people">
+  {{- range . }}
+  <li>
+    {{ if .photo }}{{ partial "photo.html" (dict "src" .photo "alt" "" "shape" "1x1" "anchor" "Top" "widths" (slice 160 320) "sizes" "160px") }}
+    {{ else }}<span class="initials" aria-hidden="true">{{ range first 2 (split .name " ") }}{{ substr . 0 1 }}{{ end }}</span>{{ end }}
+    <h3>{{ .name }}</h3>
+    <p>{{ .label | default .role }}</p>
+    {{ $name := .name }}
+    {{ if or .instagram .linkedin }}<div class="person-links">
+      {{ with .instagram }}<a href="{{ . }}" aria-label="{{ $name }} on Instagram">{{ partial "icon.html" "instagram" }}</a>{{ end }}
+      {{ with .linkedin }}<a href="{{ . }}" aria-label="{{ $name }} on LinkedIn">{{ partial "icon.html" "linkedin" }}</a>{{ end }}
+    </div>{{ end }}
+  </li>
+  {{- end }}
+</ul>

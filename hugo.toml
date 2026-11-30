@@ -1,0 +1,39 @@
+baseURL = "https://rec-um.github.io/"
+locale = "en"
+title = "REC"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+# Dates in the content files are Malaysian dates.
+timeZone = "Asia/Kuala_Lumpur"
+
+[params]
+description = "The Robotics Engineering Community (REC) at Universiti Malaya: workshops, industrial visits, competitions and ROBOCON."
+
+[[menus.main]]
+name = "Home"
+pageRef = "/"
+weight = 1
+[[menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 2
+[[menus.main]]
+name = "Team"
+pageRef = "/organization"
+weight = 3
+[[menus.main]]
+name = "Activities"
+pageRef = "/activities"
+weight = 4
+[[menus.main]]
+name = "Robocon"
+pageRef = "/robocon"
+weight = 5
+
+[imaging]
+resampleFilter = "Lanczos"
+
+# Leave out hidden photo details, such as where a photo was taken.
+[imaging.exif]
+disableLatLong = true

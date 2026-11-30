@@ -1,0 +1,11 @@
+{{- /* Competition results, newest first. */ -}}
+<ul class="results">
+  {{- range sort . "year" "desc" }}
+  <li>
+    {{ partial "photo.html" (dict "src" .photo "alt" "" "shape" "4x3" "widths" (slice 400 800) "sizes" "(max-width: 700px) 100vw, 360px") }}
+    <p class="date">{{ .competition }}</p>
+    <h3>{{ .result }}</h3>
+    {{ with .description }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>

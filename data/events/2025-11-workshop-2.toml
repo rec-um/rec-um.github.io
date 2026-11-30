@@ -1,0 +1,5 @@
+name = "REC Workshop 2: Arduino for the Beginners"
+date = 2025-11-05
+photo = "photos/events/workshop-2.webp"
+description = """
+REC Workshop 2: Arduino for the Beginners was an introductory session that guided participants through the basics of Arduino programming and hardware interaction. Participants learned how to set up the Arduino board, write simple code, and control basic electronic components, making the workshop an accessible starting point for those new to microcontrollers and embedded systems."""

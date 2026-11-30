@@ -1,0 +1,5 @@
+name = "REC Workshop 5: Machine Learning By Doing"
+date = 2026-05-08
+photo = "photos/events/workshop-5.webp"
+description = """
+REC Workshop 5: Machine Learning by Doing introduced participants to the fundamentals of machine learning and its applications in intelligent systems. Participants explored different machine learning models, learned the principles of image classification, and gained hands-on experience using Edge Impulse to build and deploy simple machine learning models for embedded and robotics applications."""

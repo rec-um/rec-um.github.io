@@ -1,0 +1,4 @@
+{{- $s := hugo.Data.site -}}
+{{ with $s.instagram }}<a href="{{ . }}">{{ partial "icon.html" "instagram" }} Instagram</a>{{ end }}
+{{ with $s.facebook }}<a href="{{ . }}">{{ partial "icon.html" "facebook" }} Facebook</a>{{ end }}
+{{ with $s.linkedin }}<a href="{{ . }}">{{ partial "icon.html" "linkedin" }} LinkedIn</a>{{ end }}

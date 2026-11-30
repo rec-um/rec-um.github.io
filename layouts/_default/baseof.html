@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome "REC | Robotics Engineering Community, Universiti Malaya" (print .Title " | REC, Universiti Malaya") }}
+  {{- $description := .Description | default site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="theme-color" content="#06101f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with resources.Get "photos/results/robocon-2023.webp" }}
+  <meta property="og:image" content="{{ (.Fill "1200x630 jpg q85").Permalink }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="preload" href="{{ "fonts/inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- with resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  {{- if .IsHome }}
+  {{- $s := hugo.Data.site }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "name" "Robotics Engineering Community (REC), Universiti Malaya" "alternateName" "REC UM" "url" site.BaseURL "email" $s.email "foundingDate" "2019-04" "sameAs" (slice $s.instagram $s.facebook $s.linkedin) | jsonify | safeJS }}</script>
+  {{- end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+  {{- range (slice "js/site.js") }}{{ with resources.Get . | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}{{ end }}
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

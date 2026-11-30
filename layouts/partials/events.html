@@ -1,0 +1,17 @@
+{{- /*
+  Sorts the events into "upcoming" (soonest first), "past" (newest first) and "undated".
+  An event is upcoming until its last day is over.
+*/ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $upcoming := slice -}}{{- $past := slice -}}{{- $undated := slice -}}
+{{- range hugo.Data.events -}}
+  {{- if .date -}}
+    {{- $start := (time.AsTime .date).Format "2006-01-02" -}}
+    {{- $last := (time.AsTime (.end_date | default .date)).Format "2006-01-02" -}}
+    {{- $event := merge . (dict "start" $start "last" $last) -}}
+    {{- if ge $last $today }}{{ $upcoming = $upcoming | append $event }}{{ else }}{{ $past = $past | append $event }}{{ end -}}
+  {{- else -}}
+    {{- $undated = $undated | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "upcoming" (sort $upcoming "start") "past" (sort $past "start" "desc") "undated" $undated) -}}

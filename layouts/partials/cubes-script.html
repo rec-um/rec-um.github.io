@@ -1,0 +1,1 @@
+{{- with resources.Get "js/cubes.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end -}}

@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+{{ $p := .Params }}
+{{ $year := hugo.Data.site.committee_year }}
+<section class="wrap lead">{{ range split $p.about_text "\n" }}{{ with trim . " " }}<p>{{ . }}</p>{{ end }}{{ end }}</section>
+
+<section class="wrap">
+  <h2>Three departments, one robot</h2>
+  <div class="cards">
+    {{ range slice
+      (dict "title" "Mechanical" "text" $p.mechanical_text "photo" $p.mechanical_photo)
+      (dict "title" "Electronics" "text" $p.electronics_text "photo" $p.electronics_photo)
+      (dict "title" "Programming" "text" $p.programming_text "photo" $p.programming_photo)
+    }}
+    <article>
+      {{ partial "photo.html" (dict "src" .photo "alt" "" "shape" "4x5" "widths" (slice 400 800) "sizes" "(max-width: 700px) 100vw, 360px") }}
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How to get on the team</h2>
+  <ol class="steps">
+    {{ range split $p.steps_text "\n" }}{{ with trim . " " }}
+    {{ $parts := split . ": " }}
+    <li><h3>{{ index $parts 0 }}</h3>{{ with after 1 $parts }}<p>{{ delimit . ": " }}</p>{{ end }}</li>
+    {{ end }}{{ end }}
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Our results</h2>
+  {{ partial "results.html" (partial "robocon-results.html" .) }}
+</section>
+
+{{ with where (where (sort hugo.Data.people "order") "year" $year) "group" "Robocon" }}
+<section class="wrap">
+  <h2>Robocon Team {{ $year }}</h2>
+  {{ partial "people.html" . }}
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,4 @@
+{{- $page := . -}}
+{{- range site.Menus.main }}
+<a href="{{ .URL }}"{{ if eq .Page $page }} aria-current="page"{{ end }}>{{ .Name }}</a>
+{{- end }}

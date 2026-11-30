@@ -1,0 +1,9 @@
+<article class="event"{{ with .last }} data-last-day="{{ . }}"{{ end }}>
+  {{ partial "photo.html" (dict "src" .photo "alt" .name "shape" "2x1" "sizes" "(max-width: 800px) 100vw, 548px" "widths" (slice 480 800 1200)) }}
+  <div>
+    {{ with partial "event-date.html" . }}<p class="date">{{ . }}</p>{{ end }}
+    <h3>{{ .name }}</h3>
+    <details{{ if .open }} open{{ end }}><summary>Read more</summary><p>{{ .description }}</p></details>
+    {{ with .link }}<a class="more" href="{{ . }}">Find out more {{ partial "icon.html" "arrow-right" }}</a>{{ end }}
+  </div>
+</article>

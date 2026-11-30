@@ -1,0 +1,35 @@
+{{- /*
+  Shows a photo. Every photo gets the same colour treatment, the right size and
+  a small file, so people can upload photos straight from a phone.
+  If a photo is missing, the build stops and says which one.
+
+  src: where the photo is, starting with "photos/"   alt: what it shows
+  shape: for example "16x9" (leave out to keep the photo's own shape)
+  sizes: how wide it appears on screen   eager: true for photos at the top
+*/ -}}
+{{- with .src -}}
+  {{- $photo := resources.Get . -}}
+  {{- if not $photo -}}
+    {{- errorf "\n\nPHOTO NOT FOUND: %q\nCheck the spelling, or upload the photo to the assets/photos folder.\n" . -}}
+  {{- else -}}
+    {{- $photo = $photo.Filter (slice images.AutoOrient (images.Saturation -10) (images.Contrast 7) (images.ColorBalance -1 0 4)) -}}
+    {{- $srcset := slice -}}
+    {{- $main := false -}}
+    {{- range $w := $.widths | default (slice 480 960 1600) -}}
+      {{- if or (le $w $photo.Width) (not $main) -}}
+        {{- $w = math.Min $w $photo.Width | int -}}
+        {{- $img := false -}}
+        {{- with $.shape -}}
+          {{- $s := split . "x" -}}
+          {{- $h := math.Round (div (mul $w (float (index $s 1))) (float (index $s 0))) | int -}}
+          {{- $img = $photo.Fill (printf "%dx%d %s webp q82" $w $h ($.anchor | default "Center")) -}}
+        {{- else -}}
+          {{- $img = $photo.Resize (printf "%dx webp q82" $w) -}}
+        {{- end -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+        {{- $main = $img -}}
+      {{- end -}}
+    {{- end -}}
+    <img src="{{ $main.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ $.sizes | default "100vw" }}" width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }}{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  {{- end -}}
+{{- end -}}

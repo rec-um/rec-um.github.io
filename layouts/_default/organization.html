@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+{{ $year := hugo.Data.site.committee_year }}
+{{ $people := sort hugo.Data.people "order" }}
+{{ $current := where $people "year" $year }}
+{{- if not $current }}{{ errorf "\n\nNOBODY IS LISTED for the committee year %q.\nAdd people for that year first, or change the committee year back.\n" $year }}{{ end }}
+<section class="wrap">
+  <h2>Committee {{ $year }}</h2>
+  {{ partial "people.html" (where $current "group" "Committee") }}
+</section>
+{{ with where $current "group" "Robocon" }}
+<section class="wrap">
+  <h2>Robocon Team {{ $year }}</h2>
+  {{ partial "people.html" . }}
+</section>
+{{ end }}
+{{- /* Each earlier year's president appears here automatically. */ -}}
+{{ $leaders := slice }}
+{{ range sort (where (where $people "role" "President") "year" "lt" $year) "year" "desc" }}
+  {{ $leaders = $leaders | append (merge . (dict "label" .year)) }}
+{{ end }}
+{{ with $leaders }}
+<section class="wrap">
+  <h2>Past Leaders</h2>
+  {{ partial "people.html" . }}
+</section>
+{{ end }}
+{{ end }}

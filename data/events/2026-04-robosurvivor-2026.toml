@@ -1,0 +1,5 @@
+name = "ARC: RoboSurvivor 2026"
+date = 2026-04-12
+photo = "photos/events/robosurvivor-2026.webp"
+description = """
+ARC: RoboSurvivor 2026 brought together participants from diverse universities and academic backgrounds to compete in a fully autonomous robotics challenge. Centered around the theme "The Resource Runners," participants designed, built, and programmed autonomous robots to navigate line-tracing paths, unlock resource branches, and strategically collect and deliver resources. The competition fostered innovation, collaboration, and practical problem-solving while strengthening participants' skills in robotics, programming, mechanical design, sensor integration, and autonomous decision-making."""

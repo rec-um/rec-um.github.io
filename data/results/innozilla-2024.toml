@@ -1,0 +1,7 @@
+competition = "USM Innozilla Innovation 2024"
+result = "Silver medal"
+year = 2024
+robocon = false
+photo = "photos/results/innozilla-2024.webp"
+description = """
+Team Agrobot won silver with an autonomous water management system. It monitors soil moisture, integrates with irrigation systems, and analyses real-time weather data."""

@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+{{ $p := .Params }}
+<section class="wrap lead"><p>{{ $p.who_text }}</p></section>
+
+<section class="wrap purpose">
+  <div>
+    <h2>Our Mission</h2>
+    <ul>{{ range split $p.mission_text "\n" }}{{ with trim . " " }}<li>{{ . }}</li>{{ end }}{{ end }}</ul>
+  </div>
+  <div>
+    <h2>Our Vision</h2>
+    <p>{{ $p.vision_text }}</p>
+    <div class="founder">
+      {{ partial "photo.html" (dict "src" $p.founder_photo "alt" "Cheng Wei Heng" "shape" "1x1" "anchor" "Top" "widths" (slice 160 320) "sizes" "96px") }}
+      <div><h3>Our Founder</h3><p>{{ $p.founder_text }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Why join us?</h2>
+  <div class="reasons">
+    {{ range slice
+      (dict "title" "Workshops" "text" $p.workshops_text "photo" $p.workshops_photo)
+      (dict "title" "Industrial Visits" "text" $p.visits_text "photo" $p.visits_photo "anchor" "Top")
+      (dict "title" "Robocon" "text" $p.robocon_text "photo" $p.robocon_photo)
+      (dict "title" "Mobility Programme" "text" $p.mobility_text "photo" $p.mobility_photo)
+      (dict "title" "REC Team" "text" $p.team_text "photo" $p.team_photo)
+    }}
+    <article>
+      {{ partial "photo.html" (dict "src" .photo "alt" "" "shape" "3x2" "anchor" .anchor "widths" (slice 480 960) "sizes" "(max-width: 700px) 100vw, 520px") }}
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

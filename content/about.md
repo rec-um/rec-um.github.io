@@ -1,0 +1,30 @@
++++
+title = "About"
+layout = "about"
+url = "/about/"
+aliases = ["/About.html"]
+description = "Who we are: the Robotics Engineering Community at Universiti Malaya, founded in 2019."
+heading = "About REC"
+subheading = "A student robotics community at Universiti Malaya since April 2019."
+banner_photo = "photos/pages/robosprint-2024.webp"
+who_text = """
+REC is led by engineering students who want to give others a place to grow their interests and skills in robot design, programming, complex thinking and teamwork, and to welcome more fields of engineering."""
+mission_text = """
+Prepare platforms such as workshops, technical talks and robotics classes that teach useful technical skills and share knowledge between students, lecturers and industry experts.
+Foster creativity and innovation in robotics among Universiti Malaya students.
+Show students the importance of robotics and technology, its role in society, and how it contributes to the country's growth."""
+vision_text = """
+To be a robotics community at Universiti Malaya that works closely with companies and professionals to showcase and discover student talent."""
+founder_text = "REC was founded by Cheng Wei Heng, who became its first president in 2019."
+founder_photo = "photos/pages/founder.webp"
+workshops_text = "Hands-on training in robotics design, building and programming."
+workshops_photo = "photos/pages/soldering.webp"
+visits_text = "Industry exposure through visits and professional insights."
+visits_photo = "photos/pages/industrial-visit.webp"
+robocon_text = "Compete in prestigious robotics competitions."
+robocon_photo = "photos/results/robocon-2022.webp"
+mobility_text = "Learn and collaborate beyond campus."
+mobility_photo = "photos/events/nus-2024.webp"
+team_text = "Train, collaborate and grow in a competitive robotics team."
+team_photo = "photos/events/team-training.webp"
++++

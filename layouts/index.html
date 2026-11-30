@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ $site := hugo.Data.site }}
+{{ $events := partial "events.html" . }}
+{{ $people := where (sort hugo.Data.people "order") "year" $site.committee_year }}
+
+<section class="hero">
+  <canvas data-word="REC" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Robotics Engineering Community</h1>
+    <p>{{ $p.tagline }}</p>
+    <div class="actions">
+      {{ with $site.discord }}<a class="button" href="{{ . }}">Join our Discord</a>{{ end }}
+      <a class="button quiet" href="{{ "activities/" | relURL }}">See what we do</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap split">
+  {{ partial "photo.html" (dict "src" $p.intro_photo "alt" "REC's ROBOCON team gathered around their robot" "shape" "4x3" "sizes" "(max-width: 800px) 100vw, 600px") }}
+  <div>
+    <h2>{{ $p.intro_heading }}</h2>
+    <p>{{ $p.intro_text }}</p>
+    <a class="more" href="{{ "about/" | relURL }}">About REC {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+</section>
+
+<section class="wrap">
+  {{ $list := $events.upcoming }}
+  {{ $title := "Coming up" }}
+  {{ if not $list }}{{ $list = $events.past }}{{ $title = "Latest activities" }}{{ end }}
+  <div class="section-head">
+    <h2>{{ $title }}</h2>
+    <a class="more" href="{{ "activities/" | relURL }}{{ if not $events.upcoming }}#past{{ end }}">All activities {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+  <div class="cards">
+    {{ range first 3 $list }}
+    <article>
+      {{ partial "photo.html" (dict "src" .photo "alt" "" "shape" "3x2" "widths" (slice 400 800) "sizes" "(max-width: 700px) 100vw, 360px") }}
+      <p class="date">{{ partial "event-date.html" . }}</p>
+      <h3>{{ .name }}</h3>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="feature">
+  {{ partial "photo.html" (dict "src" $p.robocon_photo "alt" "REC's team at ROBOCON Malaysia 2025" "shape" "3x2" "anchor" "Center" "sizes" "(max-width: 800px) 100vw, 60vw") }}
+  <div>
+    <h2>Robocon</h2>
+    <p>{{ $p.robocon_text }}</p>
+    <dl>
+      {{ range partial "robocon-results.html" . }}
+      <div><dt>{{ .year }}</dt><dd>{{ .result }}</dd></div>
+      {{ end }}
+    </dl>
+    <a class="more" href="{{ "robocon/" | relURL }}">Meet the Robocon team {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <div>
+      <h2>Our Team</h2>
+      <p>{{ $p.team_text }}</p>
+    </div>
+    <a class="more" href="{{ "organization/" | relURL }}">Meet everyone {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+  {{ partial "people.html" (where $people "group" "Committee") }}
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>{{ $p.contact_heading }}</h2>
+    <p>{{ $p.contact_text }}</p>
+    <div class="actions">
+      {{ with $site.discord }}<a class="button light" href="{{ . }}">Join our Discord</a>{{ end }}
+      {{ with $site.email }}<a class="email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}{{ partial "cubes-script.html" . }}{{ end }}
