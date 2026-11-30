@@ -141,6 +141,8 @@ def date(text, question):
             return datetime.datetime.strptime(text, style).date()
         except ValueError:
             pass
+    if re.fullmatch(r"20[0-9]{2}", text):
+        return text  # Only the year is known.
     raise FormError(f'"{question}" says "{text}", which isn\'t a date I understand. Write it like this: 5 June 2027')
 
 
@@ -240,6 +242,8 @@ def save(folder, name, wanted, fields, form):
     """Adds an entry, or updates the one that matches. Empty boxes keep what's already there."""
     path, old = find(folder, **wanted)
     new = {**old, **{key: value for key, value in fields.items() if value not in (None, "")}}
+    if new.get("end_date") and (isinstance(new["end_date"], str) or isinstance(new.get("date"), str)):
+        raise FormError("If you only know the year, leave the last day empty.")
     if new.get("end_date") and (not new.get("date") or new["end_date"] < new["date"]):
         raise FormError("The last day can't be before the first day. Please check both dates.")
     url = photo_link(form)
@@ -276,7 +280,7 @@ def save_event(form):
         "name": name, "date": start, "end_date": date(form.get("Last day", ""), "Last day"),
         "description": form.get("Description"), "link": link(form.get("Link", ""), "Link"),
     }
-    file = f"{when:%Y-%m}-{slug(name)}" if when else slug(name)
+    file = f"{str(when)[:7]}-{slug(name)}" if when else slug(name)
     return f"{save('events', file, {'name': name}, fields, form)} event: {name}"
 
 

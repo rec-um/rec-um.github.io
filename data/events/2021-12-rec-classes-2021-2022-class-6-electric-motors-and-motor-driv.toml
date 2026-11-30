@@ -1,0 +1,5 @@
+name = "Class 6: Electric Motors and Motor Drivers"
+date = 2021-12-23
+series = "REC Classes 2021/2022"
+description = """
+How electric motors and motor drivers work, and how to control a motor with a microcontroller."""

@@ -1,0 +1,5 @@
+name = "PCB Workshop 2021: Designing a Stream Deck"
+date = 2021-08-20
+end_date = 2021-08-22
+description = """
+A three-day online workshop on designing circuit boards, with a stream deck as the project. It covered schematics, PCB basics and Altium Designer."""

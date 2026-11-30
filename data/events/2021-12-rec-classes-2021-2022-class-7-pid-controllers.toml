@@ -1,0 +1,4 @@
+name = "Class 7: PID Controllers"
+date = 2021-12-30
+series = "REC Classes 2021/2022"
+description = "The background, use and limits of PID and cascade control."

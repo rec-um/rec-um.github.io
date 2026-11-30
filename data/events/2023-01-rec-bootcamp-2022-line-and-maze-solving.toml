@@ -1,0 +1,6 @@
+name = "REC Bootcamp 2022: Line and Maze Solving"
+date = 2023-01-07
+end_date = 2023-01-08
+photo = "photos/events/2023-01-rec-bootcamp-2022-line-and-maze-solving.webp"
+description = """
+Over two days, participants attended lectures on 3D modeling, locomotion, PID coding and maze-solving algorithms, and competed to build a robot that could solve a maze. The bootcamp also included mentoring, an alumni sharing session and a makerspace workshop."""

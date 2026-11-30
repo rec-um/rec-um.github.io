@@ -20,13 +20,37 @@
   </section>
 
   <section class="panel past" aria-label="Past">
-    {{ $year := 0 }}
+    {{- /* One section for each year. A series of classes is one card, in the year it started. */ -}}
+    {{ $years := dict }}{{ $counts := dict }}{{ $order := slice }}{{ $done := dict }}
     {{ range $events.past }}
-      {{ $this := (time.AsTime .date).Year }}
-      {{ if ne $this $year }}<h2>{{ $this }}</h2>{{ $year = $this }}{{ end }}
-      {{ partial "event.html" . }}
+      {{ $card := . }}{{ $count := 1 }}
+      {{ with .series }}
+        {{ $sessions := sort (where $events.past "series" .) "start" }}
+        {{ $card = cond (isset $done .) false (merge (index $sessions 0) (dict "sessions" $sessions)) }}
+        {{ $count = len $sessions }}{{ $done = merge $done (dict . true) }}
+      {{ end }}
+      {{ with $card }}
+        {{ $y := substr .start 0 4 }}
+        {{ $years = merge $years (dict $y ((index $years $y | default slice) | append .)) }}
+        {{ $counts = merge $counts (dict $y (add (index $counts $y | default 0) $count)) }}
+        {{ $order = $order | append $y }}
+      {{ end }}
     {{ end }}
-    {{ with $events.undated }}<h2>All year round</h2>{{ range . }}{{ partial "event.html" . }}{{ end }}{{ end }}
+    {{ range $i, $y := sort (uniq $order) "value" "desc" }}
+    <details class="year" data-year="{{ $y }}"{{ if eq $i 0 }} open{{ end }}>
+      {{ $n := index $counts $y }}
+      <summary><h2>{{ $y }}</h2><span>{{ $n }} {{ if eq $n 1 }}activity{{ else }}activities{{ end }}</span>{{ partial "icon.html" "chevron-down" }}</summary>
+      <div class="year-events">
+        {{ range sort (index $years $y) "start" "desc" }}{{ if .sessions }}{{ partial "series.html" . }}{{ else }}{{ partial "event.html" . }}{{ end }}{{ end }}
+      </div>
+    </details>
+    {{ end }}
+    {{ with $events.undated }}
+    <details class="year">
+      <summary><h2>All year round</h2>{{ partial "icon.html" "chevron-down" }}</summary>
+      <div class="year-events">{{ range . }}{{ partial "event.html" . }}{{ end }}</div>
+    </details>
+    {{ end }}
   </section>
 
   <section class="panel achievements" aria-label="Achievements">

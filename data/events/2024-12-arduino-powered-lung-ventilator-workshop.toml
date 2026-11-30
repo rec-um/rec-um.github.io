@@ -1,0 +1,5 @@
+name = "Arduino-Powered Lung Ventilator Workshop"
+date = 2024-12-14
+photo = "photos/events/2024-12-arduino-powered-lung-ventilator-workshop.webp"
+description = """
+Held with BMESC. Participants built mechanical prototypes that simulated lung ventilation, and programmed an Arduino to control their motors and sensors."""

@@ -1,0 +1,5 @@
+name = "Class 1: Introduction to Robotics and Arduino"
+date = 2021-10-28
+series = "REC Classes 2021/2022"
+description = """
+An introduction to robotics and the basics of Arduino, including using a button to switch on an LED."""

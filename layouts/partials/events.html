@@ -6,8 +6,14 @@
 {{- $upcoming := slice -}}{{- $past := slice -}}{{- $undated := slice -}}
 {{- range hugo.Data.events -}}
   {{- if .date -}}
-    {{- $start := (time.AsTime .date).Format "2006-01-02" -}}
-    {{- $last := (time.AsTime (.end_date | default .date)).Format "2006-01-02" -}}
+    {{- $start := "" -}}{{- $last := "" -}}
+    {{- if eq (len (printf "%v" .date)) 4 -}}
+      {{- /* Only the year is known. */ -}}
+      {{- $start = print .date "-12-31" -}}{{- $last = $start -}}
+    {{- else -}}
+      {{- $start = (time.AsTime .date).Format "2006-01-02" -}}
+      {{- $last = (time.AsTime (.end_date | default .date)).Format "2006-01-02" -}}
+    {{- end -}}
     {{- $event := merge . (dict "start" $start "last" $last) -}}
     {{- if ge $last $today }}{{ $upcoming = $upcoming | append $event }}{{ else }}{{ $past = $past | append $event }}{{ end -}}
   {{- else -}}

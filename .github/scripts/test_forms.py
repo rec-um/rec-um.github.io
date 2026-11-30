@@ -75,6 +75,12 @@ class Forms(unittest.TestCase):
         self.assertNotEqual(first["photo"], second["photo"])
         self.assertFalse((self.root / "assets" / first["photo"]).exists())
 
+    def test_only_the_year_is_known(self):
+        apply_form.apply(event(**{"First day": "2019"}))
+        self.assertEqual(tomlfile.read(self.root / "data/events/2019-robot-night.toml")["date"], "2019")
+        self.fails(event(**{"First day": "2019", "Last day": "2 June 2019"}), "only know the year")
+        self.fails(event(**{"Last day": "2027"}), "only know the year")
+
     def test_check_changes_nothing(self):
         before = self.files()
         apply_form.apply(event(Photo=PHOTO), check=True)

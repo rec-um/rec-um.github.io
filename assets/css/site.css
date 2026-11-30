@@ -174,12 +174,22 @@ section > h2 { margin-bottom: var(--s4); }
 #tab-upcoming:checked ~ .upcoming,
 #tab-past:checked ~ .past,
 #tab-achievements:checked ~ .achievements { display: block; }
-/* The grid already leaves a 40px gap, so this makes it 24px under a year. */
-.panel h2 { margin-bottom: calc(var(--s3) - var(--s4)); }
-.panel h2:not(:first-child) { margin-top: var(--s3); }
 #tab-upcoming:checked ~ .upcoming,
-#tab-past:checked ~ .past { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); align-items: start; }
+.year-events { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); align-items: start; }
 .panel h2, .panel .empty { grid-column: 1 / -1; }
+.year { border-bottom: 1px solid var(--line); }
+.year > summary { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) 0; text-decoration: none; }
+.year > summary h2 { margin: 0; color: white; }
+.year > summary span { font-size: 1rem; font-weight: 500; }
+.year > summary .icon { margin-left: auto; font-size: 1.375rem; transition: transform .2s; }
+.year[open] > summary .icon { transform: rotate(180deg); }
+.year-events { padding: var(--s1) 0 var(--s5); }
+.series { padding: var(--s3); border-radius: var(--round); background: var(--panel); }
+.series ol { margin-top: var(--s2); }
+.series li { border-top: 1px solid var(--line); }
+.series summary { display: flex; justify-content: space-between; gap: var(--s2); min-height: 48px; padding: 10px 0; color: var(--text); font-size: 1rem; line-height: 1.4; text-decoration: none; }
+.series summary .date { flex: none; font-size: .875rem; line-height: 1.6; }
+.series li p { padding-bottom: var(--s2); font-size: 1rem; }
 .event img { margin-bottom: var(--s2); }
 .event h3 { margin-top: 4px; font-size: 1.375rem; }
 .event .more { margin-top: var(--s1); }
@@ -223,7 +233,7 @@ main:has(> .contact:last-child) + .site-footer, main:has(> .hero:only-child) + .
   .cards, .results { grid-template-columns: repeat(2, 1fr); }
   .reasons article, .reasons article:nth-child(-n + 2) { grid-column: span 3; }
   #tab-upcoming:checked ~ .upcoming,
-  #tab-past:checked ~ .past { grid-template-columns: 1fr; }
+  .year-events { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .cards, .results, .steps { grid-template-columns: 1fr; }

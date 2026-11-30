@@ -1,0 +1,12 @@
+{{- /* A series of classes: one card that lists every session. */ -}}
+<article class="event series">
+  <div>
+    <p class="date">{{ len .sessions }} classes</p>
+    <h3>{{ .series }}</h3>
+    <ol>
+      {{ range .sessions }}
+      <li><details><summary><span>{{ .name }}</span><span class="date">{{ partial "event-date.html" . }}</span></summary><p>{{ .description }}</p></details></li>
+      {{ end }}
+    </ol>
+  </div>
+</article>

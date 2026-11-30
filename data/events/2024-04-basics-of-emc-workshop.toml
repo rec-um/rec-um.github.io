@@ -1,0 +1,5 @@
+name = "Basics of EMC Workshop"
+date = 2024-04-24
+photo = "photos/events/2024-04-basics-of-emc-workshop.webp"
+description = """
+An engineer from Würth Elektronik led a seminar on electromagnetic compatibility (EMC). It covered standards and ferrite materials, and included a live demonstration."""

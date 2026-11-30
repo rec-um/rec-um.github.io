@@ -1,4 +1,6 @@
-{{- /* "5 June 2026", "2 – 3 June 2026" or "30 May – 2 June 2026" */ -}}
+{{- /* "5 June 2026", "2 – 3 June 2026" or "30 May – 2 June 2026", or just "2019" if only the year is known */ -}}
+{{- if eq (len (printf "%v" .date)) 4 -}}{{ .date }}
+{{- else -}}
 {{- with .date -}}
   {{- $start := time.AsTime . -}}
   {{- with $.end_date -}}
@@ -7,4 +9,5 @@
     {{- else if eq $start.Year $end.Year -}}{{ $start.Format "2 January" }} – {{ $end.Format "2 January 2006" }}
     {{- else -}}{{ $start.Format "2 January 2006" }} – {{ $end.Format "2 January 2006" }}{{- end -}}
   {{- else -}}{{ $start.Format "2 January 2006" }}{{- end -}}
+{{- end -}}
 {{- end -}}

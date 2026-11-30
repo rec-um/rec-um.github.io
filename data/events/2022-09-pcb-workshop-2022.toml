@@ -1,0 +1,4 @@
+name = "PCB Workshop 2022"
+date = 2022-09-10
+description = """
+An online workshop on how PCBs are made, their structure, schematics and simulation tools, with an introduction to EasyEDA."""

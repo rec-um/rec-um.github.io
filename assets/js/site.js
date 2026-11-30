@@ -12,14 +12,21 @@ const past = document.querySelector(".panel.past");
 for (const event of document.querySelectorAll(".panel.upcoming [data-last-day]")) {
   if (event.dataset.lastDay >= today) continue;
   const year = event.dataset.lastDay.slice(0, 4);
-  let heading = [...past.querySelectorAll("h2")].find((h) => h.textContent === year);
-  if (!heading) {
-    heading = document.createElement("h2");
-    heading.textContent = year;
-    past.prepend(heading);
+  let section = past.querySelector(`[data-year="${year}"]`);
+  if (!section) {
+    section = document.createElement("details");
+    section.className = "year";
+    section.dataset.year = year;
+    section.open = true;
+    section.innerHTML = `<summary><h2>${year}</h2><span></span></summary><div class="year-events"></div>`;
+    past.prepend(section);
   }
   event.querySelector("details").open = false;
-  heading.after(event);
+  const list = section.querySelector(".year-events");
+  list.prepend(event);
+  const label = section.querySelector("summary span");
+  const count = (parseInt(label.textContent) || 0) + 1;
+  label.textContent = count === 1 ? "1 activity" : `${count} activities`;
 }
 if (past && !document.querySelector(".panel.upcoming [data-last-day]")) {
   document.querySelector(".empty").hidden = false;
