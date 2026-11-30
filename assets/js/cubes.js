@@ -6,6 +6,8 @@
   const ctx = canvas?.getContext("2d");
   if (!ctx) return;
 
+  const title = canvas.parentElement.querySelector("h1");
+
   const LETTERS = {
     R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
     E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
@@ -64,9 +66,16 @@
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    scale = Math.min((width * 0.82) / wide, (height * 0.38) / 7, 62);
+    // Fit the word into the space between the menu and the title, whatever the screen size.
+    // The turned word is about 10 cubes tall, so this leaves a gap above and below it.
+    const top = canvas.getBoundingClientRect().top;
+    const menu = document.querySelector(".site-header");
+    const from = menu.offsetTop + menu.offsetHeight;
+    const to = title.getBoundingClientRect().top - top;
+    scale = Math.max(1, Math.min((width * 0.82) / wide, (to - from) / 10, 62));
     middleX = width / 2;
-    middleY = height * 0.36;
+    middleY = (from + to) / 2;
+    canvas.style.setProperty("--title", `${to}px`);
     if (!frame) draw();
   }
 
@@ -154,7 +163,10 @@
     if (visible && !document.hidden && !still) frame = requestAnimationFrame(tick);
   }
 
-  new ResizeObserver(resize).observe(canvas);
+  // Also check again when the text changes size, such as when the font loads.
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(canvas);
+  sizes.observe(title.parentElement);
   resize();
   if (still) return;
 

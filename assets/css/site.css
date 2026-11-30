@@ -99,9 +99,9 @@ section > h2 { margin-bottom: var(--s4); }
 #menu::backdrop { background: rgb(0 0 0 / .5); }
 
 /* ---------- Top of the page ---------- */
-.hero { position: relative; display: flex; align-items: flex-end; min-height: max(620px, 100svh); padding-bottom: clamp(40px, 8vh, 88px); text-align: center; overflow: hidden; }
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; padding-top: calc(80px + clamp(200px, 34vw, 400px)); padding-bottom: clamp(32px, 7svh, 80px); text-align: center; overflow: hidden; }
 /* The cubes fade out behind the text so it stays easy to read. */
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(black 54%, rgb(0 0 0 / .12) 64%); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(black calc(var(--title, 60%) - 16px), rgb(0 0 0 / .12) calc(var(--title, 60%) + 8px)); }
 .hero .wrap { position: relative; pointer-events: none; }
 .hero a { pointer-events: auto; }
 .hero h1 { max-width: 16ch; margin-inline: auto; font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); }
