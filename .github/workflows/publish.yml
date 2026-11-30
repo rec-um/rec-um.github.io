@@ -54,7 +54,7 @@ jobs:
             echo "Nothing to change: the website already says this."
             exit 0
           fi
-          { head -n 1 "$RESULT_FILE"; echo; echo "From form #$ISSUE"; } | git commit -q -F -
+          git commit -q -m "$(head -n 1 "$RESULT_FILE")" -m "From form #$ISSUE"
           # If someone else saved a change at the same moment, add this one on top.
           for _ in 1 2 3; do
             git push origin "HEAD:${{ github.event.repository.default_branch }}" && exit 0

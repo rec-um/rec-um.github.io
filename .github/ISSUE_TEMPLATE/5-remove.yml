@@ -7,6 +7,7 @@ body:
     attributes:
       label: "What do you want to remove?"
       options:
+        - "Please choose"
         - "Event"
         - "Person"
         - "Result"

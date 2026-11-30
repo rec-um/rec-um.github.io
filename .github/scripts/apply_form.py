@@ -22,6 +22,8 @@ import tomlfile
 
 ROOT = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parents[2]))
 MAX_PHOTO = 25 * 1024 * 1024
+# GitHub picks the first choice in a list by itself, so every list starts with "Please choose".
+EMPTY = ("_No response_", "None", "Please choose")
 PHOTO_LINK = re.compile(r"https://github\.com/user-attachments/assets/[0-9a-fA-F-]{36}(?![\w-])")
 
 # The choices in the "Change words" form: what it says -> (file, setting).
@@ -73,13 +75,13 @@ def parse(body):
     parts = re.split(r"^### (.+)$", (body or "").replace("\r\n", "\n"), flags=re.M)
     for question, answer in zip(parts[1::2], parts[2::2]):
         answer = "".join(c for c in answer if c in "\n\t" or unicodedata.category(c) != "Cc").strip()
-        answers.setdefault(question.strip(), "" if answer in ("_No response_", "None") else answer)
+        answers.setdefault(question.strip(), "" if answer in EMPTY else answer)
     return answers
 
 
 def need(form, question):
     if not form.get(question):
-        raise FormError(f'"{question}" is empty. Please fill it in.')
+        raise FormError(f'"{question}" is empty. Please answer it.')
     return form[question]
 
 

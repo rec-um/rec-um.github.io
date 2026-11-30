@@ -32,6 +32,7 @@ body:
     attributes:
       label: "Is this ROBOCON?"
       options:
+        - "Please choose"
         - "Yes"
         - "No"
     validations:

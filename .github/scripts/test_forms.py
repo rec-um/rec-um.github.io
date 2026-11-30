@@ -160,6 +160,15 @@ class Forms(unittest.TestCase):
         self.fails(gone("Person", "Tan Yik Hui"), "Committee year")
         self.fails(gone("Event", "Nothing"), "can't find")
 
+    def test_lists_must_be_answered(self):
+        self.fails(form(**{"Which words?": "Please choose", "New words": "Oops"}), "Which words")
+        self.fails(form(**{"What do you want to remove?": "Please choose", "Its exact name": "REC RoboSprint 2026"}), "remove")
+        self.fails(person(Group="Please choose"), "Group")
+        self.fails(form(**{"Competition": "A", "Result": "B", "Year": "2027", "Is this ROBOCON?": "Please choose"}), "ROBOCON")
+        for template in (REPO / ".github/ISSUE_TEMPLATE").glob("[0-9]*.yml"):
+            text = template.read_text(encoding="utf-8")
+            self.assertEqual(text.count("options:"), text.count('options:\n        - "Please choose"\n'), template.name)
+
     def test_not_a_form(self):
         self.fails("hello", "isn't one of the website forms")
 

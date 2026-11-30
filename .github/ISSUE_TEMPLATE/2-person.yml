@@ -31,6 +31,7 @@ body:
     attributes:
       label: "Group"
       options:
+        - "Please choose"
         - "Committee"
         - "Robocon"
     validations:
