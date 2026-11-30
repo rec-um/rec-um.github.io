@@ -1,5 +1,6 @@
 +++
 title = "REC"
+aliases = ["/Home.html"]
 tagline = "Recharge. Reconnect. Recreate. Building robots at Universiti Malaya since 2019."
 intro_heading = "We learn by building"
 intro_text = """
