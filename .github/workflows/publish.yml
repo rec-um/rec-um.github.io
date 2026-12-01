@@ -104,7 +104,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -119,4 +119,11 @@ jobs:
         with:
           path: public
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # Sometimes GitHub can't find the upload straight away. Wait a minute and try once more.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
