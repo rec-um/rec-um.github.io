@@ -1,0 +1,7 @@
+{{- /* A small JPG copy of every photo, at /preview/photos/....jpg.
+       The Google Sheet shows these, because it can't show WebP photos. */ -}}
+{{- range resources.Match "photos/**" -}}
+  {{- $small := .Filter (slice images.AutoOrient (images.Process "resize 320x jpg q70")) -}}
+  {{- $copy := $small | resources.Copy (printf "preview/%s.jpg" (strings.TrimPrefix "/" .Name)) -}}
+  {{- $publish := $copy.RelPermalink -}}
+{{- end -}}

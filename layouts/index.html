@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- partial "previews.html" . }}
 {{ $p := .Params }}
 {{ $site := hugo.Data.site }}
 {{ $events := partial "events.html" . }}

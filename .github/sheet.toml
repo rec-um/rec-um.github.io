@@ -1,11 +1,15 @@
-# The Google Sheet people use to change many things at once.
+# The Google Sheet that says what the website shows.
 # To use another copy, change the id and tab numbers. Both are in the sheet's address:
 # docs.google.com/spreadsheets/d/ID/edit#gid=TAB
 # Its sharing must be: Anyone with the link, Viewer. Add people who can change it as Editors.
 id = "1cnMaVGVpVp0ChRztNYI_AI9VBb_Lkxu63u-Z_NrMYoM"
+
+# How the sheet shows photos that are already on the website.
+files = "https://raw.githubusercontent.com/rec-um/rec-um.github.io/main/assets/"
 
 [tabs]
 Events = 1294250383
 People = 1384484925
 Results = 974476110
 Words = 1432275567
+"Page photos" = 683087611

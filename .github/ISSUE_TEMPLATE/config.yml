@@ -1,1 +1,6 @@
+# The website is edited in the Google Sheet, so there are no forms.
 blank_issues_enabled: false
+contact_links:
+  - name: Change the website
+    url: https://docs.google.com/spreadsheets/d/1cnMaVGVpVp0ChRztNYI_AI9VBb_Lkxu63u-Z_NrMYoM/edit
+    about: Change it in the Google Sheet. The request for an owner then appears here by itself.
